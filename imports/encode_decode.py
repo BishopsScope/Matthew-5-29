@@ -60,7 +60,7 @@ from pathlib import Path
 # ─────────────────────────────────────────────────────────────────────────────
 
 # This is the directory where this script was executed from.  All relative paths are resolved against this.
-BASE_DIR: Path = Path(__file__).parent.resolve()
+BASE_DIR: Path = Path(__file__).parent.resolve().parent
 
 # ── Where encoded/decoded source files are read from ─────────────────────────
 # On --encode : target paths are resolved relative to this directory.

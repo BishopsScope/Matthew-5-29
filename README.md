@@ -293,6 +293,19 @@ or
 pip install -r requirements.txt
 ```
 
+### Build & maintenance notes (December 5, 2026)
+
+The build and packaging workflow was updated and verified on Windows with Python 3.11:
+
+- **Corrected build paths:** `imports/compile_scripts.py` now resolves `ScriptsToCompile` relative to the project root rather than the `imports` directory.
+- **Corrected packaging paths:** `imports/encode_decode.py` now reads its input payloads from the project-root `ScriptsToCompile` directory.
+- **Updated restriction manager:** The main executable is rebuilt with the current `FIREWALL_SUITE.dat`, `BROWSERGUARD_SYS.dat`, `ADAPTER_GUARD.dat`, and `DNS_SUITE.dat` payloads bundled into it.
+- **Refreshed packaged archives:** The five `.dat` archives (`DNS_SUITE`, `FIREWALL_SUITE`, `ADAPTER_GUARD`, `BROWSERGUARD_SYS`, and `RESTRICTION_MANAGER`) were regenerated and checked for valid ZIP structure.
+- **Verified executable output:** The rebuilt `ScriptsToCompile/dist/restriction_manager.exe` was confirmed to exist, and the refreshed executable was included in `RESTRICTION_MANAGER.dat`.
+- **Removed DNS import/export controls:** The import and export buttons were removed because they exposed administrator files and could provide a route to an administrator command prompt, allowing a restricted user to bypass the intended restrictions. Removing these controls reduces that exposure and helps preserve the administrator-only boundary.
+
+When rebuilding, run the compilation and encoding scripts from the project root, then rebuild the main executable after generating fresh payloads so the embedded copies stay in sync. The generated `ScriptsToCompile/build/` and `ScriptsToCompile/dist/` directories contain build artifacts.
+
 ### Compile the restriction_manager.py script into an exe file
 
 Run

@@ -111,24 +111,13 @@ def remove(path: Path) -> None:
 
 
 def run_import_script(script_name: str, extra_args: list, label: str) -> None:
-    """
-    Copy an import script from IMPORTS_DIR into HERE, run it from HERE so that
-    Path(__file__).parent inside the script resolves to HERE (making
-    ScriptsToCompile/ visible as a sibling), then delete the temporary copy.
-    """
-    src  = IMPORTS_DIR / script_name
-    tmp  = HERE / script_name
-
-    shutil.copy2(src, tmp)
-    try:
-        run(
-            parts = ["python", str(tmp)] + extra_args,
-            cwd   = HERE,
-            label = label,
-        )
-    finally:
-        tmp.unlink(missing_ok=True)
-
+    """Run the original helper script directly from imports/."""
+    src = IMPORTS_DIR / script_name
+    if not src.is_file():
+        print()
+        print(f"✗  Helper script not found: {src}")
+        sys.exit(1)
+    run(parts=[sys.executable, str(src)] + extra_args, cwd=HERE, label=label)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PIPELINE

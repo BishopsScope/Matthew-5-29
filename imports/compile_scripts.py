@@ -44,7 +44,7 @@ from datetime import datetime
 # Default: the same folder as this file.
 # To target a sub-folder instead, append it — e.g.:
 #   SCRIPTS_DIR = Path(__file__).parent.resolve() / "ScriptsToCompile"
-SCRIPTS_DIR: Path = Path(__file__).parent.resolve() / "ScriptsToCompile"
+SCRIPTS_DIR: Path = Path(__file__).parent.resolve().parent / "ScriptsToCompile"
 
 # ── Where PyInstaller runs and writes its output ──────────────────────────────
 # All build artefacts (dist/, build/, .spec files) will appear here.

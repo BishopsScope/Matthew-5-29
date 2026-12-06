@@ -1,3 +1,28 @@
 /NOTE.txt
 env/
 *.exe
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+.venv/
+venv/
+
+# Executables and generated build output
+*.exe
+/build/
+/dist/
+/ScriptsToCompile/build/
+/ScriptsToCompile/dist/
+/ScriptsToCompile/*.spec
+
+# Generated packaged payload archives
+/ScriptsToCompile/*.dat
+
+# Temporary files and logs
+*.tmp
+*.log
